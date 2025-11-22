@@ -113,9 +113,15 @@ class JSONParser:
             return obj
 
         while True:
+            self._skip_whitespace()
+
+            if self.text[self.i] != '"':
+                raise ValueError("Las claves deben estar entre comillas en JSON")
+
             key = self._parse_string()
             self._skip_whitespace()
 
+            # FIX IMPORTANTE: saltar espacios antes de validar ':'
             if self.text[self.i] != ":":
                 raise ValueError("Se esperaba ':' en objeto")
 
@@ -132,6 +138,7 @@ class JSONParser:
                 raise ValueError("Se esperaba coma entre pares clave-valor")
 
             self.i += 1
+
 
 # JSON de prueba (con mis datos por ejemplo)
 
